@@ -91,7 +91,7 @@
     &:focus {
       outline: none;
       border-color: $color-principal;
-      box-shadow: 0 0 0 3px rgba(150, 77, 42, 0.12);
+      box-shadow: 0 0 0 3px rgba($color-principal, 0.12);
     }
   }
 

@@ -10,7 +10,7 @@ header {
   grid-template-rows: auto auto;
   align-items: start;
 
-  background-color: $color-fondo;
+  background-color: $color-secundario;
   }
 
 .branding {
@@ -30,6 +30,25 @@ header {
     max-width: 100%;
     height: auto;
     margin: 0 auto;
+  }
+
+  @supports (mask-image: url("")) {
+    &__titulo {
+      position: relative;
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: $color-principal;
+        mask: url("../assets/logos/logocriscar.png") center / contain no-repeat;
+        pointer-events: none;
+      }
+    }
+
+    .logo__header {
+      opacity: 0;
+    }
   }
 
   &__slogan {
@@ -59,7 +78,7 @@ header {
 
     margin: 1rem 0 0;
 
-    background: $color-fondo;
+    background: $color-secundario;
     color: $color-principal;
 
     padding: 0.8rem 1rem;
@@ -75,11 +94,11 @@ header {
     transition: background 0.3s;
 
     &:hover {
-      background: $color-fondo;
+      background: $color-secundario;
     }
 
     &:focus {
-      background: $color-fondo;
+      background: $color-secundario;
       box-shadow: none;
     }
   }
@@ -102,7 +121,7 @@ header {
 
     list-style: none;
 
-    background-color: $color-fondo;
+    background-color: $color-secundario;
 
     li {
       width: 100%;

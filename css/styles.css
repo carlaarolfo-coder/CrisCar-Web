@@ -8,10 +8,11 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 10rem;
 }
 
 body {
-  background: #fdf8f1;
+  background: #fbfaf6;
   color: #3b3b3b;
   font-family: "Arimo", sans-serif;
   line-height: 1.6;
@@ -42,21 +43,21 @@ button {
 h1 {
   font-family: "Montserrat", sans-serif;
   font-size: 3rem;
-  color: #964d2a;
+  color: #2c534f;
   font-weight: 700;
 }
 
 h2 {
   font-family: "Montserrat", sans-serif;
   font-size: 2.2rem;
-  color: #964d2a;
+  color: #2c534f;
   margin-bottom: 2rem;
 }
 
 h3 {
   font-family: "Montserrat", sans-serif;
   font-size: 1.5rem;
-  color: #964d2a;
+  color: #2c534f;
   margin-bottom: 1rem;
 }
 
@@ -84,7 +85,7 @@ header {
   grid-template-columns: 1fr auto 1fr;
   grid-template-rows: auto auto;
   align-items: start;
-  background-color: #fdf8f1;
+  background-color: #f4f0e4;
 }
 
 .branding {
@@ -103,6 +104,22 @@ header {
   max-width: 100%;
   height: auto;
   margin: 0 auto;
+}
+@supports (mask-image: url("")) {
+  .branding__titulo {
+    position: relative;
+  }
+  .branding__titulo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #2c534f;
+    mask: url("../assets/logos/logocriscar.png") center/contain no-repeat;
+    pointer-events: none;
+  }
+  .branding .logo__header {
+    opacity: 0;
+  }
 }
 .branding__slogan {
   margin: 0 0 0.4rem;
@@ -125,8 +142,8 @@ header {
   align-items: center;
   justify-content: center;
   margin: 1rem 0 0;
-  background: #fdf8f1;
-  color: #964d2a;
+  background: #f4f0e4;
+  color: #2c534f;
   padding: 0.8rem 1rem;
   border: none;
   border-radius: 0.5rem;
@@ -137,10 +154,10 @@ header {
   transition: background 0.3s;
 }
 .menu__boton:hover {
-  background: #fdf8f1;
+  background: #f4f0e4;
 }
 .menu__boton:focus {
-  background: #fdf8f1;
+  background: #f4f0e4;
   box-shadow: none;
 }
 .menu__contenedor {
@@ -156,7 +173,7 @@ header {
   margin: 0;
   padding: 0.5rem 0 1rem;
   list-style: none;
-  background-color: #fdf8f1;
+  background-color: #f4f0e4;
 }
 .menu__lista li {
   width: 100%;
@@ -166,7 +183,7 @@ header {
   display: block;
   width: 100%;
   padding: 0.7rem 1rem;
-  color: #964d2a;
+  color: #2c534f;
   text-decoration: none;
   font-family: "Montserrat", sans-serif;
   font-weight: 600;
@@ -174,7 +191,7 @@ header {
 }
 .menu__lista li a:hover {
   background: #ffffff;
-  color: #964d2a;
+  color: #2c534f;
 }
 
 @media (max-width: 768px) {
@@ -220,8 +237,8 @@ footer {
   align-items: center;
   gap: 2rem;
   padding: 2rem 4rem;
-  color: #964d2a;
-  background-color: #fdf8f1;
+  color: #2c534f;
+  background-color: #f4f0e4;
 }
 footer p {
   margin: 0;
@@ -281,21 +298,29 @@ footer nav ul {
 }
 
 .btn-principal {
-  background: #964d2a;
+  background: #2c534f;
   color: #ffffff;
 }
-.btn-principal:hover {
+.btn-principal:hover, .btn-principal:focus-visible {
+  background: #2c534f;
+  color: #ffffff;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
 }
 
 .btn-secundario {
-  border: 2px solid #964d2a;
-  color: #964d2a;
+  border: 2px solid #2c534f;
+  color: #2c534f;
   background: transparent;
 }
-.btn-secundario:hover {
-  background: #964d2a;
+.btn-secundario:hover, .btn-secundario:focus-visible {
+  background: #2c534f;
   color: #ffffff;
+}
+
+.btn-principal:focus-visible,
+.btn-secundario:focus-visible {
+  outline: 2px solid #2c534f;
+  outline-offset: 3px;
 }
 
 .hero {
@@ -456,13 +481,17 @@ footer nav ul {
   text-align: center;
 }
 .menu-presentacion h2 {
-  color: #964d2a;
+  color: #2c534f;
   font-family: "Montserrat", sans-serif;
   margin-bottom: 1rem;
 }
 .menu-presentacion p {
   max-width: 700px;
   margin: 0 auto;
+}
+.menu-presentacion p a {
+  color: #2c534f;
+  text-decoration: underline;
 }
 
 .menu-categorias {
@@ -480,7 +509,7 @@ footer nav ul {
   padding: 1.5rem;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
   text-align: center;
-  border: 1px solid rgba(150, 77, 42, 0.12);
+  border: 1px solid rgba(44, 83, 79, 0.12);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 .menu-card__icono {
@@ -488,7 +517,7 @@ footer nav ul {
   margin-bottom: 1rem;
 }
 .menu-card h3 {
-  color: #964d2a;
+  color: #2c534f;
   font-family: "Montserrat", sans-serif;
   margin-bottom: 1rem;
 }
@@ -507,7 +536,7 @@ footer nav ul {
   text-align: center;
 }
 .menu-cta h2 {
-  color: #964d2a;
+  color: #2c534f;
   font-family: "Montserrat", sans-serif;
   margin-bottom: 1rem;
 }
@@ -532,7 +561,7 @@ footer nav ul {
   text-align: center;
 }
 .galeria h2 {
-  color: #964d2a;
+  color: #2c534f;
   font-family: "Montserrat", sans-serif;
   margin-bottom: 1rem;
 }
@@ -574,11 +603,11 @@ footer nav ul {
   margin-inline: auto;
   padding: 4rem 0;
   text-align: center;
-  background-color: #f7f7ee;
+  background-color: #f4f0e4;
   border-radius: 12px;
 }
 .nosotros-banner h2 {
-  color: #964d2a;
+  color: #2c534f;
   font-family: "Montserrat", sans-serif;
   margin-bottom: 1rem;
 }
@@ -597,7 +626,7 @@ footer nav ul {
   gap: 4rem;
 }
 .historia__texto h2 {
-  color: #964d2a;
+  color: #2c534f;
   font-family: "Montserrat", sans-serif;
   margin-bottom: 2rem;
 }
@@ -624,7 +653,7 @@ footer nav ul {
   text-align: center;
 }
 .valores h2 {
-  color: #964d2a;
+  color: #2c534f;
   font-family: "Montserrat", sans-serif;
   margin-bottom: 4rem;
 }
@@ -642,7 +671,7 @@ footer nav ul {
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 .valor h3 {
-  color: #964d2a;
+  color: #2c534f;
   font-family: "Montserrat", sans-serif;
   margin-bottom: 1rem;
 }
@@ -658,7 +687,7 @@ footer nav ul {
   text-align: center;
 }
 .timeline h2 {
-  color: #964d2a;
+  color: #2c534f;
   font-family: "Montserrat", sans-serif;
   margin-bottom: 2rem;
 }
@@ -671,11 +700,11 @@ footer nav ul {
 .timeline li {
   padding: 1rem;
   margin-bottom: 0.5rem;
-  background-color: #f7f7ee;
+  background-color: #f4f0e4;
   border-radius: 12px;
 }
 .timeline li strong {
-  color: #964d2a;
+  color: #2c534f;
 }
 
 @media (max-width: 768px) {
@@ -694,7 +723,7 @@ footer nav ul {
   text-align: center;
 }
 .ubicacion h2 {
-  color: #964d2a;
+  color: #2c534f;
   font-family: "Montserrat", sans-serif;
   margin-bottom: 1rem;
 }
@@ -716,7 +745,7 @@ footer nav ul {
   text-align: center;
 }
 .sucursal h3 {
-  color: #964d2a;
+  color: #2c534f;
   font-family: "Montserrat", sans-serif;
   margin-bottom: 1rem;
 }
@@ -738,7 +767,7 @@ footer nav ul {
   padding: 4rem 0;
 }
 .contacto h2 {
-  color: #964d2a;
+  color: #2c534f;
   font-family: "Montserrat", sans-serif;
   text-align: center;
   margin-bottom: 4rem;
@@ -764,7 +793,7 @@ footer nav ul {
 .contacto__input, .contacto__textarea {
   width: 100%;
   padding: 0.8rem 1rem;
-  border: 1px solid #d7b08a;
+  border: 1px solid rgba(44, 83, 79, 0.65);
   border-radius: 12px;
   font-family: "Arimo", sans-serif;
   color: #3b3b3b;
@@ -772,8 +801,8 @@ footer nav ul {
 }
 .contacto__input:focus, .contacto__textarea:focus {
   outline: none;
-  border-color: #964d2a;
-  box-shadow: 0 0 0 3px rgba(150, 77, 42, 0.12);
+  border-color: #2c534f;
+  box-shadow: 0 0 0 3px rgba(44, 83, 79, 0.12);
 }
 .contacto__textarea {
   resize: vertical;

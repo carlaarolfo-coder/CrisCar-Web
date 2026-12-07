@@ -20,7 +20,10 @@
   background: $color-principal;
   color: $color-blanco;
 
-  &:hover {
+  &:hover,
+  &:focus-visible {
+    background: $color-principal;
+    color: $color-blanco;
     box-shadow: $sombra;
   }
 }
@@ -32,8 +35,15 @@
   color: $color-principal;
   background: transparent;
 
-  &:hover {
+  &:hover,
+  &:focus-visible {
     background: $color-principal;
     color: $color-blanco;
   }
+}
+
+.btn-principal:focus-visible,
+.btn-secundario:focus-visible {
+  outline: 2px solid $color-principal;
+  outline-offset: 3px;
 }
