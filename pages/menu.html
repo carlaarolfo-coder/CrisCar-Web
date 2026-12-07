@@ -3,7 +3,7 @@
         <head>
           <meta charset="UTF-8">
           <meta name="viewport" content="width=device-width, initial-scale=1.0">
-          <title>Menú | CrisCar</title>
+          <title>Carta de Río Segundo | CrisCar</title>
           <link rel="preconnect" href="https://fonts.googleapis.com">
           <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
           <link rel="icon" type="image/png" href="../assets/logos/logoCC.jpeg" >
@@ -54,7 +54,7 @@
       </li>
 
       <li>
-        <a href="nosotros.html">Sobre CrisCar</a>
+        <a href="../index.html#sobre-criscar">Sobre CrisCar</a>
       </li>
 
       <li>
@@ -67,9 +67,9 @@
 </nav>
 
     <div class="branding">
-      <h1 class="branding__titulo">
+      <div class="branding__titulo">
           <img src="../assets/logos/logocriscar.png" alt="Logo de CrisCar" class="logo__header">
-      </h1>
+      </div>
       <p class="branding__slogan">
         Panadería • Cafetería • Restaurante
       </p>
@@ -78,138 +78,69 @@
 </header>
 
 <main>
-
-  <section class="menu-presentacion">
-
-    <h2>Carta de Río Segundo</h2>
-
-    <p>
-      En Río Segundo te esperamos en nuestra panadería, cafetería y restaurante.
-      En Pilar encontrás nuestra <a href="contacto.html#pilar">panadería</a>.
-    </p>
-
+  <section class="menu-presentacion" aria-labelledby="carta-titulo">
+    <div class="menu-presentacion__contenido">
+      <h1 id="carta-titulo">Carta de Río Segundo</h1>
+      <p>Desde el primer café hasta la última porción de pizza. Elegí una sección para ver la carta.</p>
+      <a class="agenda-enlace" href="contacto.html#pilar">¿Buscás la panadería de Pilar? <span aria-hidden="true">→</span></a>
+    </div>
   </section>
 
-
-  <section class="menu-categorias">
-
+  <div class="menu-categorias">
     <article class="menu-card" id="desayunos-y-meriendas">
-
-      <div class="menu-card__icono">
-        ☕
+      <img class="menu-card__imagen" src="../assets/imgs/facturas%20especiales.jpeg" alt="" loading="lazy" width="960" height="1280">
+      <div class="menu-card__contenido">
+        <h2>Desayunos y meriendas</h2>
+        <p>Café, panificados y algo dulce o salado para acompañar.</p>
+        <a class="agenda-enlace" href="https://canva.link/qyx4a7ixz0gpazl" target="_blank" rel="noopener noreferrer">
+          Ver desayunos y meriendas <span aria-hidden="true">→</span>
+        </a>
       </div>
-
-      <h3>Desayuno y Merienda</h3>
-
-      <p>
-        Cafetería, panificados, opciones dulces y todo lo necesario
-        para comenzar o terminar el día.
-      </p>
-
-      <a
-        class="btn btn-principal"
-        href="https://canva.link/x5hg0hanhqgbq9y"
-        target="_blank"
-        rel="noopener noreferrer">
-        Ver carta
-      </a>
-
     </article>
-
 
     <article class="menu-card" id="almuerzos-y-cenas">
-
-      <div class="menu-card__icono">
-        🍽️
+      <img class="menu-card__imagen" src="../assets/imgs/almuerzo.jpg" alt="" loading="lazy" width="411" height="486">
+      <div class="menu-card__contenido">
+        <h2>Almuerzos y cenas</h2>
+        <p>Pizzas, lomitos, hamburguesas y platos de nuestra cocina.</p>
+        <a class="agenda-enlace" href="https://canva.link/majg7g0qg7ztz5z" target="_blank" rel="noopener noreferrer">
+          Ver almuerzos y cenas <span aria-hidden="true">→</span>
+        </a>
       </div>
-
-      <h3>Almuerzo y Cena</h3>
-
-      <p>
-        Pizzas, hamburguesas, sándwiches y diferentes propuestas
-        para disfrutar durante todo el día.
-      </p>
-
-      <a
-        class="btn btn-principal"
-        href="https://canva.link/p9oskg2stup3i0r"
-        target="_blank"
-        rel="noopener noreferrer">
-        Ver carta
-      </a>
-
     </article>
 
-
-    <article class="menu-card">
-
-      <div class="menu-card__icono">
-        🥤
+    <article class="menu-card" id="bebidas">
+      <img class="menu-card__imagen" src="../assets/imgs/capuchinos.jpeg" alt="" loading="lazy" width="720" height="1280">
+      <div class="menu-card__contenido">
+        <h2>Bebidas</h2>
+        <p>Elegí qué tomar con tu comida o merienda.</p>
+        <a class="agenda-enlace" href="https://canva.link/gwbietl9dakxwam" target="_blank" rel="noopener noreferrer">
+          Ver bebidas <span aria-hidden="true">→</span>
+        </a>
       </div>
-
-      <h3>Bebidas</h3>
-
-      <p>
-        Una variedad de bebidas para acompañar tus desayunos,
-        meriendas, almuerzos y cenas.
-      </p>
-
-      <a
-        class="btn btn-principal"
-        href="https://canva.link/xlx1a3hz5d8xvpa"
-        target="_blank"
-        rel="noopener noreferrer">
-        Ver carta
-      </a>
-
     </article>
 
-
-    <article class="menu-card">
-
-      <div class="menu-card__icono">
-        ⭐
+    <article class="menu-card" id="sugerencia-del-dia">
+      <img class="menu-card__imagen" src="../assets/imgs/pizza%20criscar.jpeg" alt="" loading="lazy" width="720" height="1280">
+      <div class="menu-card__contenido">
+        <h2>Sugerencia del día</h2>
+        <p>Consultá qué propone hoy nuestra cocina.</p>
+        <a class="agenda-enlace" href="https://www.canva.com/design/DAGr1LwvdRw/qaXebqNBHf97dKjk5fBCow/edit?utm_content=DAGr1LwvdRw&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=sharebutton"
+          target="_blank" rel="noopener noreferrer">
+          Ver sugerencia del día <span aria-hidden="true">→</span>
+        </a>
       </div>
-
-      <h3>Sugerencia del día</h3>
-
-      <p>
-        Descubrí nuestra propuesta especial del día y disfrutá
-        una opción diferente en CrisCar.
-      </p>
-
-      <a
-        class="btn btn-principal"
-        href="https://canva.link/ri18ao3w64wa0zj"
-        target="_blank"
-        rel="noopener noreferrer">
-        Ver sugerencia
-      </a>
-
     </article>
+  </div>
 
+  <section class="menu-cta" aria-labelledby="reservas-titulo">
+    <div>
+      <h2 id="reservas-titulo">Reservas en Río Segundo</h2>
+      <p>Para almorzar o cenar, reservá por WhatsApp. Para desayunar o merendar, atendemos por orden de llegada.</p>
+    </div>
+    <a class="btn btn-principal" href="https://wa.me/5493572526881?text=Hola%2C%20quiero%20reservar%20una%20mesa%20en%20CrisCar%20R%C3%ADo%20Segundo."
+      target="_blank" rel="noopener noreferrer">Reservar por WhatsApp</a>
   </section>
-
-
-  <section class="menu-cta">
-
-    <h2>Reservas en Río Segundo</h2>
-
-    <p>
-      Para almorzar o cenar, podés reservar por WhatsApp.
-      Para desayunar o merendar, atendemos por orden de llegada.
-    </p>
-
-    <a
-      class="btn btn-secundario"
-      href="https://wa.me/message/6XUNZT2KWXTLC1"
-      target="_blank"
-      rel="noopener noreferrer">
-      Reservar por WhatsApp
-    </a>
-
-  </section>
-
 </main>
 
 <footer>

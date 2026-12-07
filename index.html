@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="./css/styles.css">
 
   <meta name="description"
-    content="CrisCar: panadería, cafetería y restaurante en Río Segundo y panadería artesanal en Pilar, Córdoba. Consultá la carta y los horarios.">
+    content="CrisCar: panadería, cafetería y restaurante en Río Segundo y panadería artesanal en Pilar, Córdoba. Consultá la carta, las promos y los próximos eventos.">
 
   <meta name="keywords" content="CrisCar, panadería, cafetería, restaurante, Río Segundo, Pilar, productos artesanales">
 
@@ -54,7 +54,7 @@
       </li>
 
       <li>
-        <a href="./pages/nosotros.html">Sobre CrisCar</a>
+        <a href="#sobre-criscar">Sobre CrisCar</a>
       </li>
 
       <li>
@@ -68,9 +68,9 @@
 
 
     <div class="branding">
-      <h1 class="branding__titulo">
+      <div class="branding__titulo">
          <img src="./assets/logos/logocriscar.png" alt="Logo de CrisCar" class="logo__header">
-      </h1>
+      </div>
       <p class="branding__slogan">
         Panadería • Cafetería • Restaurante
       </p>
@@ -80,93 +80,98 @@
   </header>
   <main>
 
-    <!-- HERO -->
-    <section class="hero">
-      <div class="hero__texto animacion-entrada">
-        <h2>Nuestros productos</h2>
-        <p>Elaboramos diariamente panificados artesanales,
-          facturas, medialunas, tortas y especialidades para
-          acompañar cada momento del día.</p>
-        <p>En Río Segundo también podés disfrutar de desayunos, meriendas,
-          almuerzos y cenas. En Pilar te esperamos en nuestra panadería.</p>
-
-        <div class="hero__botones">
-          <a class="btn btn-principal" href="./pages/menu.html">Ver carta</a>
-          <a class="btn btn-secundario" href="./pages/contacto.html#sucursales">Sucursales y horarios</a>
-
+    <section class="hero" aria-labelledby="portada-titulo">
+      <div class="hero__portada">
+        <img src="./assets/imgs/local.jpeg" alt="Fachada de CrisCar" width="1280" height="958" fetchpriority="high">
+        <div class="hero__banda">
+          <div class="hero__texto">
+            <h1 id="portada-titulo">Del horno a tu mesa</h1>
+            <p>Panadería, cafetería y restaurante en Río Segundo. Panadería en Pilar.</p>
+          </div>
         </div>
       </div>
-
-      <div class="hero__imagen">
-        <img src="./assets/imgs/local.jpeg" alt="Local de CrisCar" class="img__hero">
+      <div class="hero__botones">
+        <a class="btn btn-principal" href="./pages/menu.html">Ver carta</a>
+        <a class="btn btn-secundario" href="./pages/contacto.html#sucursales">Sucursales y horarios</a>
       </div>
     </section>
- 
 
-    <!-- PRODUCTOS DESTACADOS -->
-    <section class="productos">
-    
-        <h2>Productos Destacados</h2>
-    
-        <p class="productos__descripcion">
-          Elaboramos cada día productos frescos y artesanales para acompañarte en cualquier momento.
-        </p>
-    
-        <div class="productos__grid">
-    
-          <article class="producto__card">
-    
-            <img src="./assets/imgs/criollitos.jpg" alt="Panificados artesanales" loading="lazy">
-    
-            <h3>Panificados</h3>
-    
-            <p>
-              Medialunas, criollos, facturas, panes y especialidades
-              recién horneadas todos los días.
-            </p>
-    
-            <a class="btn btn-principal" href="./pages/contacto.html#sucursales">
-              Ver sucursales
-            </a>
-    
-          </article>
-    
-          <article class="producto__card">
-    
-            <img src="./assets/imgs/cafe.webp" alt="Cafetería" loading="lazy">
-    
-            <h3>Cafetería</h3>
-    
-            <p>
-              Café, capuchino, submarino, licuados e infusiones para
-              disfrutar en un ambiente cálido.
-            </p>
-    
-            <a class="btn btn-principal" href="./pages/menu.html#desayunos-y-meriendas">
-              Ver desayunos y meriendas
-            </a>
-    
-          </article>
-    
-          <article class="producto__card">
-    
-            <img src="./assets/imgs/almuerzo.jpg" alt="Almuerzos y cenas" loading="lazy">
-    
-            <h3>Almuerzos y Cenas</h3>
-    
-            <p>
-              Pizzas, hamburguesas, sándwiches y platos elaborados para
-              compartir en familia.
-            </p>
-    
-            <a class="btn btn-principal" href="./pages/menu.html#almuerzos-y-cenas">
-              Ver almuerzos y cenas
-            </a>
-    
-          </article>
-        </div>
+    <section class="portada-agenda" aria-labelledby="agenda-titulo">
+      <h2 id="agenda-titulo">Qué hay en CrisCar</h2>
+      <div class="portada-agenda__grid">
+        <article class="agenda-tarjeta">
+          <img src="./assets/imgs/criollitos.jpg" alt="" loading="lazy" width="1280" height="857">
+          <div class="agenda-tarjeta__contenido">
+            <h3>Productos destacados</h3>
+            <p>Empezá por un clásico cordobés, nuestros criollitos.</p>
+            <a class="agenda-enlace" href="#productos-destacados">Conocé los criollitos <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <article class="agenda-tarjeta">
+          <img src="./assets/imgs/cafe.webp" alt="" loading="lazy" width="936" height="623">
+          <div class="agenda-tarjeta__contenido">
+            <h3>Promos de la semana</h3>
+            <p>Encontrá las promociones de lunes a sábado.</p>
+            <a class="agenda-enlace" href="#promos">Ver promos <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <article class="agenda-tarjeta">
+          <img src="./assets/imgs/pizza%20criscar.jpeg" alt="" loading="lazy" width="720" height="1280">
+          <div class="agenda-tarjeta__contenido">
+            <h3>Próximos eventos</h3>
+            <p>Enterate de nuestras próximas fechas y reservá tu lugar.</p>
+            <a class="agenda-enlace" href="#eventos">Ver agenda <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      </div>
     </section>
-  
+
+    <section class="destacado" id="productos-destacados" aria-labelledby="destacado-titulo">
+      <img src="./assets/imgs/criollos%20surtidos.jpeg" alt="Canasta con criollitos de CrisCar" loading="lazy"
+        width="960" height="1280">
+      <div class="destacado__texto">
+        <h2 id="destacado-titulo">Criollitos para el mate</h2>
+        <p>El criollito hojaldrado tiene algo que se nota al partirlo: los pliegues de la masa forman
+          las capas finitas que se abren en el horno.</p>
+        <p>Encontrá nuestros criollitos en las panaderías de Río Segundo y Pilar.</p>
+        <a class="agenda-enlace" href="./pages/galeria.html">Ver más panificados <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <div class="agenda-detalle">
+      <section class="agenda-panel" id="promos" aria-labelledby="promos-titulo">
+        <h2 id="promos-titulo">Promos de la semana</h2>
+        <p id="promos-aviso">Las promos se publican acá de lunes a sábado. Consultanos por las que estén vigentes.</p>
+        <ul class="agenda-lista" id="lista-promos" hidden></ul>
+        <a class="agenda-enlace"
+          href="https://wa.me/5493572526881?text=Hola%2C%20quiero%20consultar%20por%20las%20promos%20de%20esta%20semana.">
+          Consultar promos por WhatsApp <span aria-hidden="true">→</span>
+        </a>
+      </section>
+
+      <section class="agenda-panel" id="eventos" aria-labelledby="eventos-titulo">
+        <h2 id="eventos-titulo">Próximos eventos</h2>
+        <p id="eventos-aviso">Las nuevas fechas se publican acá. Escribinos si querés consultar por próximos eventos.</p>
+        <ul class="agenda-lista" id="lista-eventos" hidden></ul>
+        <a class="agenda-enlace" id="consultar-eventos"
+          href="https://wa.me/5493572526881?text=Hola%2C%20quiero%20consultar%20por%20los%20pr%C3%B3ximos%20eventos%20en%20CrisCar.">
+          Consultar eventos por WhatsApp <span aria-hidden="true">→</span>
+        </a>
+      </section>
+    </div>
+
+    <section class="historia" id="sobre-criscar" aria-labelledby="historia-titulo">
+      <div class="historia__contenido">
+        <h2 id="historia-titulo">Sobre CrisCar</h2>
+        <p>CrisCar nació en 1990 como una panadería familiar. Desde entonces elaboramos panificados para
+          las familias de Río Segundo y Pilar.</p>
+        <p>En 2022 reinauguramos nuestro local de Río Segundo, donde hoy también servimos desayunos,
+          meriendas, almuerzos y cenas.</p>
+        <a class="agenda-enlace" href="./pages/contacto.html#sucursales">Conocé nuestras sucursales <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -191,6 +196,7 @@
       </ul>
     </nav>
   </footer>
+  <script src="./js/inicio.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
     integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous">
     </script>

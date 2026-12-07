@@ -2,88 +2,91 @@
 @use "../utilities/mixins" as *;
 
 .menu-presentacion {
-  @include contenedor-seccion(4rem 0 2rem);
+  background: $color-principal;
+  color: $color-blanco;
 
-  text-align: center;
+  &__contenido {
+    @include contenedor-seccion(clamp(2.75rem, 8vw, 6rem) 0);
 
-  h2 {
-    color: $color-principal;
-    font-family: $fuente-titulos;
-    margin-bottom: $espaciado-sm;
-  }
+    h1 {
+      margin-bottom: 0.6rem;
+      color: inherit;
+      font-size: clamp(2rem, 6vw, 4.5rem);
+      letter-spacing: -0.04em;
+    }
 
-  p {
-    max-width: 700px;
-    margin: 0 auto;
+    p {
+      max-width: 38rem;
+      margin-bottom: 0.8rem;
+      color: inherit;
+      font-size: clamp(1rem, 2.6vw, 1.3rem);
+    }
 
-    a {
-      color: $color-principal;
-      text-decoration: underline;
+    .agenda-enlace {
+      color: $color-secundario;
     }
   }
 }
 
 .menu-categorias {
-  @include contenedor-seccion(2rem 0 4rem);
+  @include contenedor-seccion(clamp(2rem, 5vw, 4rem) 0);
 
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: $espaciado-md;
+  grid-template-columns: repeat(auto-fit, minmax(min(27rem, 100%), 1fr));
+  gap: clamp(1rem, 3vw, 2rem);
 }
 
 .menu-card {
-  @include card-estilo;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba($color-principal, 0.16);
+  border-radius: 1.25rem;
+  background: $color-blanco;
 
-  text-align: center;
-  border: 1px solid rgba($color-principal, 0.12);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-
-  &__icono {
-    font-size: 2.5rem;
-    margin-bottom: $espaciado-sm;
+  &__imagen {
+    width: 100%;
+    height: clamp(10rem, 22vw, 16rem);
+    object-fit: cover;
   }
 
-  h3 {
-    color: $color-principal;
-    font-family: $fuente-titulos;
-    margin-bottom: $espaciado-sm;
+  &__contenido {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: clamp(1.25rem, 3vw, 2rem);
+
+    h2 {
+      margin-bottom: 0.5rem;
+      font-size: clamp(1.35rem, 3vw, 2rem);
+    }
   }
 
-  p {
-    margin-bottom: $espaciado-md;
-  }
-
-  &:hover {
-    transform: translateY(-6px);
-    box-shadow: $sombra;
+  .agenda-enlace {
+    margin-top: auto;
   }
 }
 
 .menu-cta {
-  @include contenedor-seccion(3rem 0 5rem);
-
-  text-align: center;
+  width: min(1200px, 90%);
+  margin: 0 auto clamp(2rem, 5vw, 4rem);
+  padding: clamp(1.5rem, 4vw, 3rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  border-radius: 1.25rem;
+  background: $color-secundario;
 
   h2 {
-    color: $color-principal;
-    font-family: $fuente-titulos;
-    margin-bottom: $espaciado-sm;
+    margin-bottom: 0.5rem;
+    font-size: clamp(1.35rem, 3vw, 2rem);
   }
 
   p {
-    max-width: 650px;
-    margin: 0 auto $espaciado-md;
-  }
-}
-
-@media (max-width: 768px) {
-
-  .menu-categorias {
-    grid-template-columns: 1fr;
-  }
-
-  .menu-presentacion,
-  .menu-cta {
-    width: 90%;
+    max-width: 54ch;
+    margin: 0;
   }
 }
