@@ -1,6 +1,4 @@
 (() => {
-  // Promos: { fecha: "AAAA-MM-DD", titulo: "...", detalle: "..." }.
-  const promos = [];
   // Eventos: { fecha: "AAAA-MM-DD", hora: "21:00", titulo: "...", detalle: "..." }.
   const eventos = [];
 
@@ -11,13 +9,6 @@
 
   const zonaHoraria = "America/Argentina/Cordoba";
   const hoy = new Intl.DateTimeFormat("sv-SE", { timeZone: zonaHoraria }).format(new Date());
-  const fechaActual = new Date(hoy + "T00:00:00Z");
-  const lunes = new Date(fechaActual);
-  lunes.setUTCDate(fechaActual.getUTCDate() - ((fechaActual.getUTCDay() + 6) % 7));
-  const sabado = new Date(lunes);
-  sabado.setUTCDate(lunes.getUTCDate() + 5);
-  const inicioSemana = lunes.toISOString().slice(0, 10);
-  const finSemana = sabado.toISOString().slice(0, 10);
   const fechaLegible = new Intl.DateTimeFormat("es-AR", {
     weekday: "long",
     day: "numeric",
@@ -41,7 +32,6 @@
       fecha.dateTime = entrada.fecha + (entrada.hora ? "T" + entrada.hora : "");
       fecha.textContent = fechaLegible.format(new Date(entrada.fecha + "T00:00:00Z"));
       if (entrada.hora) fecha.textContent += " · " + entrada.hora + " h";
-      if (seccion === "promos" && entrada.fecha < hoy) fecha.textContent += " · Finalizada";
 
       const titulo = document.createElement("h3");
       titulo.textContent = entrada.titulo;
@@ -68,9 +58,5 @@
     if (seccion === "eventos") document.querySelector("#consultar-eventos").hidden = true;
   }
 
-  const promosDeLaSemana = promos
-    .filter(({ fecha }) => fecha >= inicioSemana && fecha <= finSemana)
-    .sort(porFecha);
-  if (hoy <= finSemana) renderizarAgenda("promos", promosDeLaSemana);
   renderizarAgenda("eventos", eventos.filter(({ fecha }) => fecha >= hoy).sort(porFecha));
 })();

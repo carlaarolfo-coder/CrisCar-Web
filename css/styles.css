@@ -327,7 +327,7 @@ footer nav ul {
 .hero__portada {
   display: grid;
   align-items: end;
-  min-height: clamp(20rem, 42vw, 35rem);
+  min-height: clamp(25rem, 62vw, 46rem);
   isolation: isolate;
   overflow: hidden;
 }
@@ -338,25 +338,25 @@ footer nav ul {
   align-self: stretch;
   width: 100%;
   height: 100%;
-  max-height: 35rem;
+  max-height: 46rem;
   object-fit: cover;
   object-position: center 52%;
 }
 .hero__banda {
   z-index: 1;
-  background: #2c534f;
+  background: rgba(44, 83, 79, 0.94);
   color: #ffffff;
   animation: deslizar-banda 0.7s ease-out both;
 }
 .hero__texto {
   width: min(1200px, 90%);
   margin-inline: auto;
-  padding: clamp(1.15rem, 2.3vw, 2rem) 0;
+  padding: clamp(1.25rem, 2.5vw, 2.2rem) 0;
 }
 .hero__texto h1 {
-  margin: 0 0 0.35rem;
+  margin: 0 0 0.3rem;
   color: inherit;
-  font-size: clamp(1.9rem, 5vw, 4rem);
+  font-size: clamp(2rem, 5vw, 4.25rem);
   letter-spacing: -0.04em;
 }
 .hero__texto p {
@@ -367,11 +367,11 @@ footer nav ul {
 .hero__botones {
   width: min(1200px, 90%);
   margin-inline: auto;
-  padding: 1.35rem 0;
+  padding: 1.25rem 0;
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 0.75rem;
-  border-bottom: 1px solid rgba(44, 83, 79, 0.2);
 }
 
 @keyframes deslizar-banda {
@@ -387,44 +387,82 @@ footer nav ul {
     animation: none;
   }
 }
-.portada-agenda {
-  width: min(1200px, 90%);
+.bienvenida {
+  width: min(860px, 88%);
   margin-inline: auto;
-  padding: clamp(2.75rem, 6vw, 5rem) 0;
+  padding: clamp(4rem, 9vw, 7.5rem) 0;
+  text-align: center;
 }
-.portada-agenda__grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
-  gap: clamp(1rem, 3vw, 2rem);
+.bienvenida h2 {
+  margin: 0.8rem 0 1.25rem;
+  font-size: clamp(2rem, 5vw, 3.8rem);
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+}
+.bienvenida > p:last-child {
+  max-width: 65ch;
+  margin: 0 auto;
+  font-size: clamp(1rem, 2vw, 1.2rem);
 }
 
-.agenda-tarjeta {
+.promos {
+  padding: clamp(4rem, 8vw, 7rem) max(5%, (100% - 1200px) / 2);
+  background: #2c534f;
+  color: #ffffff;
+}
+.promos__encabezado {
+  max-width: 760px;
+  margin: 0 auto clamp(2.25rem, 5vw, 4rem);
+  text-align: center;
+}
+.promos__encabezado h2 {
+  margin: 0.65rem 0 0.8rem;
+  color: inherit;
+  font-size: clamp(2rem, 5vw, 3.65rem);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+.promos__encabezado p {
+  color: inherit;
+}
+.promos__grilla {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.promo {
   display: flex;
+  min-height: 20rem;
   flex-direction: column;
-  overflow: hidden;
-  border: 1px solid rgba(44, 83, 79, 0.15);
-  border-radius: 1.25rem;
-  background: #ffffff;
+  padding: clamp(1.4rem, 3vw, 2.25rem);
+  border-radius: 0.25rem;
+  background: #f4f0e4;
+  color: #3b3b3b;
 }
-.agenda-tarjeta img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16/9;
-  object-fit: cover;
+.promo__dia {
+  width: fit-content;
+  margin-bottom: auto;
+  padding-bottom: 0.4rem;
+  border-bottom: 2px solid #2c534f;
+  color: #2c534f;
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
-.agenda-tarjeta__contenido {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  align-items: flex-start;
-  padding: clamp(1.25rem, 2.5vw, 2rem);
+.promo h3 {
+  margin: 2.5rem 0 0.75rem;
+  font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+  line-height: 1.15;
 }
-.agenda-tarjeta__contenido h3 {
-  margin-bottom: 0.5rem;
-  font-size: clamp(1.2rem, 2.4vw, 1.6rem);
-}
-.agenda-tarjeta__contenido .agenda-enlace {
-  margin-top: auto;
+.promo__condicion {
+  margin: auto 0 0;
+  padding-top: 1.25rem;
+  color: #2c534f;
+  font-size: 0.9rem;
+  font-weight: 700;
 }
 
 .agenda-enlace {
@@ -443,47 +481,44 @@ footer nav ul {
 }
 
 .destacado {
-  width: min(1200px, 90%);
-  margin-inline: auto;
-  padding: 0;
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  overflow: hidden;
-  border-radius: 1.25rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   background: #f4f0e4;
 }
 .destacado img {
   width: 100%;
-  height: clamp(15rem, 29vw, 22rem);
+  height: clamp(27rem, 50vw, 42rem);
   object-fit: cover;
 }
 .destacado__texto {
   align-self: center;
-  padding: clamp(1.5rem, 4vw, 3.5rem);
+  width: min(560px, 82%);
+  margin-inline: auto;
+  padding: clamp(3rem, 7vw, 6rem) 0;
 }
 .destacado__texto h2 {
-  margin-bottom: 0.65rem;
+  margin: 0.75rem 0 1rem;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
 }
 
-.agenda-detalle {
+.eventos {
   width: min(1200px, 90%);
   margin-inline: auto;
-  padding: clamp(2.75rem, 6vw, 5rem) 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(23rem, 100%), 1fr));
-  align-items: start;
-  gap: clamp(1rem, 3vw, 2rem);
+  padding: clamp(4rem, 9vw, 7rem) 0;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
 }
-
-.agenda-panel {
-  padding: clamp(1.4rem, 3vw, 2.25rem);
-  border: 1px solid rgba(44, 83, 79, 0.2);
-  border-radius: 1.25rem;
-  background: #ffffff;
+.eventos > div {
+  max-width: 720px;
 }
-.agenda-panel h2 {
-  margin-bottom: 0.75rem;
-  font-size: clamp(1.4rem, 3vw, 2.1rem);
+.eventos h2 {
+  margin: 0.75rem 0 1rem;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  letter-spacing: -0.04em;
 }
 
 .agenda-lista {
@@ -493,9 +528,6 @@ footer nav ul {
 .agenda-lista li {
   padding-block: 1rem;
   border-top: 1px solid rgba(44, 83, 79, 0.2);
-}
-.agenda-lista li:last-child {
-  padding-bottom: 0;
 }
 .agenda-lista time {
   color: #2c534f;
@@ -507,12 +539,33 @@ footer nav ul {
   font-size: 1.2rem;
 }
 
-@media (max-width: 650px) {
+@media (max-width: 900px) {
+  .promos__grilla {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .destacado {
     grid-template-columns: 1fr;
   }
   .destacado img {
-    height: 15rem;
+    height: min(70vw, 32rem);
+  }
+}
+@media (max-width: 620px) {
+  .hero__portada {
+    min-height: 28rem;
+  }
+  .hero__portada img {
+    object-position: 57% center;
+  }
+  .promos__grilla {
+    grid-template-columns: 1fr;
+  }
+  .promo {
+    min-height: 17rem;
+  }
+  .eventos {
+    align-items: flex-start;
+    flex-direction: column;
   }
 }
 .ubicacion {
