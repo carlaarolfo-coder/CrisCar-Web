@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es-AR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CrisCar Delivery · Demo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f0e4;color:#233e3b;font:1rem/1.5 system-ui,sans-serif}header,main{width:min(960px,92%);margin:auto}header{padding:2rem 0}h1{font-size:clamp(2.25rem,7vw,4rem);margin:.25rem 0;line-height:1.05}h2{margin:0 0 .6rem}p{margin:.45rem 0 1rem}a{color:#2c534f}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1rem;padding-bottom:2rem}section{background:white;padding:1.25rem;border-radius:1rem}label{display:block;margin:.65rem 0}select,button{font:inherit;padding:.5rem .7rem;border-radius:.45rem;border:1px solid #2c534f}select{width:100%;background:white}button{background:#2c534f;color:white;cursor:pointer;margin:.25rem .2rem .25rem 0}button:disabled{opacity:.5;cursor:default}.nota{border-left:3px solid #2c534f;padding-left:.8rem}
+</style>
+<header>
+<a href="../index.html">← Volver a CrisCar</a>
+<h1>CrisCar Delivery</h1>
+<p>Comprás en CrisCar. Nosotros coordinamos la entrega.</p>
+<p class="nota"><strong>Demo del piloto en Río Segundo.</strong> Usá los datos de ejemplo para probar el recorrido. Los pedidos y las entregas de esta página son simulados.</p>
+</header>
+<main>
+<section>
+<h2>Cliente</h2>
+<form id="pedido">
+<label>Pedido de ejemplo<select id="producto"><option>Panificados</option><option>Lomito</option></select></label>
+<label>Zona de prueba<select id="zona"><option>Cercana</option><option>Intermedia</option><option>Periferia</option></select></label>
+<label>Entrega<select id="modalidad"><option>Programada</option><option>Express</option></select></label>
+<label id="campo-franja">Franja de prueba<select id="franja"><option>17:00 a 18:00</option><option>18:00 a 19:00</option></select></label>
+<button id="crear">Simular pedido</button>
+</form>
+</section>
+<section>
+<h2>Cadetes</h2>
+<label><input type="checkbox" id="ana" checked> Ana · Cercana e Intermedia</label>
+<label><input type="checkbox" id="leo" checked> Leo · Intermedia y Periferia</label>
+<p id="solicitud" aria-live="polite">Esperando un pedido.</p>
+<button id="aceptar" type="button" disabled>Aceptar</button>
+<button id="rechazar" type="button" disabled>Rechazar</button>
+<button id="entregar" type="button" disabled>Marcar entregado</button>
+</section>
+<section>
+<h2>Gestión CrisCar</h2>
+<p id="estado" role="status">Todavía no hay pedidos.</p>
+<p id="completadas">Entregas completadas: 0</p>
+<button id="reiniciar" type="button">Reiniciar la demo</button>
+</section>
+</main>
+<script>
+const porId = (id) => document.getElementById(id);
+const cadetes = [
+  {id: "ana", nombre: "Ana", zonas: ["Cercana","Intermedia"], viajes: 0},
+  {id: "leo", nombre: "Leo", zonas: ["Intermedia","Periferia"], viajes: 0}
+];
+let pedido;
+let candidato;
+let total = 0;
+
+function actualizar(texto) {
+  porId("estado").textContent = texto;
+  porId("solicitud").textContent = candidato ? "Solicitud para " + candidato.nombre : "Sin solicitud pendiente.";
+  porId("crear").disabled = Boolean(pedido && (candidato || pedido.asignado));
+  porId("aceptar").disabled = !candidato;
+  porId("rechazar").disabled = !candidato;
+  porId("entregar").disabled = !pedido?.asignado;
+}
+
+function buscarCadete() {
+  candidato = cadetes.filter((cadete) =>
+    porId(cadete.id).checked && cadete.zonas.includes(pedido.zona) && !pedido.rechazos.includes(cadete.id)
+  ).sort((a, b) => a.viajes - b.viajes)[0];
+  actualizar(candidato
+    ? pedido.resumen + " · Esperando respuesta."
+    : pedido.resumen + " · Sin cadete disponible. Probá otra zona o activá un cadete.");
+}
+
+porId("modalidad").onchange = (evento) => {
+  porId("campo-franja").hidden = evento.target.value === "Express";
+};
+porId("pedido").onsubmit = (evento) => {
+  evento.preventDefault();
+  const modalidad = porId("modalidad").value;
+  const horario = modalidad === "Programada" ? " · " + porId("franja").value : "";
+  pedido = {zona: porId("zona").value, rechazos: [], asignado: null,
+    resumen: porId("producto").value + " · " + modalidad + horario};
+  buscarCadete();
+};
+porId("aceptar").onclick = () => {
+  pedido.asignado = candidato;
+  candidato = null;
+  actualizar(pedido.resumen + " · Asignado a " + pedido.asignado.nombre + ".");
+};
+porId("rechazar").onclick = () => {
+  pedido.rechazos.push(candidato.id);
+  buscarCadete();
+};
+porId("entregar").onclick = () => {
+  pedido.asignado.viajes += 1;
+  total += 1;
+  porId("completadas").textContent = "Entregas completadas: " + total;
+  pedido.asignado = null;
+  actualizar(pedido.resumen + " · Entregado.");
+};
+porId("reiniciar").onclick = () => location.reload();
+</script>
+</html>
