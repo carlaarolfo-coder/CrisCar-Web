@@ -60,3 +60,4 @@
 
   renderizarAgenda("eventos", eventos.filter(({ fecha }) => fecha >= hoy).sort(porFecha));
 })();
+
