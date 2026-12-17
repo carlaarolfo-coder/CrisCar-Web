@@ -14,9 +14,8 @@
     integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
   <link rel="stylesheet" href="../css/styles.css">
   <meta name="description"
-    content="Encontrá CrisCar en Río Segundo y Pilar. Consultá nuestras ubicaciones, horarios y formas de contacto.">
+    content="Conocé Club CrisCar y consultá tus puntos.">
 
-  <meta name="keywords" content="CrisCar, contacto, ubicación, Río Segundo, Pilar, horarios, sucursales">
   <meta name="author" content="CrisCar">
 
   <meta name="robots" content="index, follow">
@@ -60,15 +59,43 @@
 
     </ul>
   </div>
-<section class="historia" id="club-criscar" aria-labelledby="club-titulo">
-  <div class="historia__contenido">
-    <h2 id="club-titulo">Club CrisCar</h2>
-    <p>Sumá puntos con tus compras y canjealos por premios.</p>
-    <a class="btn btn-principal" href="./pages/nosotros.html">
-      Conocé el Club
-    </a>
-  </div>
-</section>
+    </nav>
+    <div class="branding">
+      <a class="branding__titulo" href="../index.html">
+        <img src="../assets/logos/logocriscar.png" alt="CrisCar · Inicio" class="logo__header">
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="historia" id="club-criscar" aria-labelledby="club-titulo">
+      <div class="historia__contenido">
+        <h1 id="club-titulo">Club CrisCar</h1>
+        <p>Sumá puntos con tus compras y canjealos por premios.</p>
+      </div>
+    </section>
+
+    <div class="container py-4 py-md-5">
+      <div class="row g-3">
+        <section class="col-md-6" aria-labelledby="mis-puntos">
+          <div class="border rounded-3 p-4 h-100 bg-white">
+            <h2 id="mis-puntos" class="h4">Mis puntos</h2>
+            <p>Consultá tu saldo del Club CrisCar.</p>
+            <button class="btn btn-principal" type="button" disabled>Consultar mis puntos</button>
+            <p class="small mt-3 mb-0">Consulta pendiente de conexión con el Club.</p>
+          </div>
+        </section>
+        <section class="col-md-6" aria-labelledby="caja-club">
+          <div class="border rounded-3 p-4 h-100 bg-white">
+            <h2 id="caja-club" class="h4">Caja CrisCar</h2>
+            <p>Acceso del equipo para registrar compras por DNI.</p>
+            <button class="btn btn-secundario" type="button" disabled>Cargar por DNI</button>
+            <p class="small mt-3 mb-0">Carga pendiente de habilitación para el equipo.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
 
 <footer>
         <p>© 2026 CRISCAR - Panadería · Cafetería · Restaurante</p>
